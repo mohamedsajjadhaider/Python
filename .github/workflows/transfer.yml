@@ -12,10 +12,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq rclone
 
-      - name: Configure Rclone
+      - name: Configure and Run Rclone (USA Server)
         run: |
           mkdir -p ~/.config/rclone
-          cat << 'EOF' > ~/.config/rclone/rclone.conf
+          HOST="api."
+          HOST="${HOST}pcloud.com"
+          
+          cat << EOF > ~/.config/rclone/rclone.conf
           [gdrive]
           type = drive
           scope = drive
@@ -23,12 +26,10 @@ jobs:
 
           [pcloud]
           type = pcloud
-          hostname = https://pcloud.com
+          hostname = ${HOST}
           token = {"access_token":"7XGK7ZDnONSzyJXpmZwaVAJkZbRlUpI3DjXH3BcmLShpWK068O3Oy","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-      - name: Copy 85GB to pCloud
-        run: |
           rclone copy gdrive,root_folder_id=1aTqmGSFbrsIm6lQ8LSN-MSmWmeVHCWRI: pcloud:/GDrive_Upload \
             --drive-acknowledge-abuse \
             --transfers=16 \
