@@ -35,7 +35,6 @@ jobs:
             --checkers=32 \
             --buffer-size=128M \
             --drive-chunk-size=128M \
-            --pcloud-upload-cutoff=256M \
             --fast-list \
             --stats=10s \
             -v
@@ -47,7 +46,6 @@ jobs:
             --checkers=32 \
             --buffer-size=128M \
             --drive-chunk-size=128M \
-            --pcloud-upload-cutoff=256M \
             --fast-list \
             --stats=10s \
             -v
