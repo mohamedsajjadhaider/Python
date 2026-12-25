@@ -31,9 +31,7 @@ jobs:
 
       - name: Transfer Video Editing Bonus Pack to pCloud
         run: |
-          rclone copy "gdrive:" "pcloud:Video Editing Bonus Pack" \
-            --drive-root-folder-id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3 \
-            --drive-shared-with-me \
+          rclone copy "gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3:" "pcloud:Video Editing Bonus Pack" \
             --transfers=16 \
             --checkers=32 \
             --buffer-size=128M \
@@ -45,9 +43,7 @@ jobs:
 
       - name: Transfer Graphic Design Bonus Pack to pCloud
         run: |
-          rclone copy "gdrive:" "pcloud:Graphic Design Bonus Pack" \
-            --drive-root-folder-id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq \
-            --drive-shared-with-me \
+          rclone copy "gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq:" "pcloud:Graphic Design Bonus Pack" \
             --transfers=16 \
             --checkers=32 \
             --buffer-size=128M \
