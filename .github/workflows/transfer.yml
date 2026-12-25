@@ -1,4 +1,5 @@
-name: GDrive to pCloud Transfer
+name: Ultra-Fast GDrive to pCloud Transfer
+
 on:
   workflow_dispatch:
 
@@ -6,19 +7,17 @@ jobs:
   transfer:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+
     steps:
       - name: Install Rclone
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq rclone
+          sudo -v
+          curl https://rclone.org | sudo bash
 
-      - name: Configure and Run Rclone (USA Server)
+      - name: Setup Rclone Config
         run: |
           mkdir -p ~/.config/rclone
-          HOST="api."
-          HOST="${HOST}pcloud.com"
-          
-          cat << EOF > ~/.config/rclone/rclone.conf
+          cat << 'EOF' > ~/.config/rclone/rclone.conf
           [gdrive]
           type = drive
           scope = drive
@@ -26,15 +25,34 @@ jobs:
 
           [pcloud]
           type = pcloud
-          hostname = ${HOST}
-          token = {"access_token":"7XGK7ZDnONSzyJXpmZwaVAJkZbRlUpI3DjXH3BcmLShpWK068O3Oy","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
+          hostname = https://pcloud.com
+          token = {"access_token":"7XGK7ZDnONSzyJXpmZ0LGIJkZTmvDOBOpo7f0EsThBa07rhfPpiQX","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-          rclone copy gdrive,root_folder_id=1aTqmGSFbrsIm6lQ8LSN-MSmWmeVHCWRI: pcloud:/GDrive_Upload \
-            --drive-acknowledge-abuse \
+      - name: Transfer Video Editing Bonus Pack to pCloud
+        run: |
+          rclone copy "gdrive:" "pcloud:Video Editing Bonus Pack" \
+            --drive-root-folder-id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3 \
+            --drive-shared-with-me \
             --transfers=16 \
             --checkers=32 \
-            --buffer-size=32M \
-            --drive-chunk-size=64M \
-            --stats=15s \
-            --stats-one-line
+            --buffer-size=128M \
+            --drive-chunk-size=128M \
+            --pcloud-upload-cutoff=256M \
+            --fast-list \
+            --stats=10s \
+            -v
+
+      - name: Transfer Graphic Design Bonus Pack to pCloud
+        run: |
+          rclone copy "gdrive:" "pcloud:Graphic Design Bonus Pack" \
+            --drive-root-folder-id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq \
+            --drive-shared-with-me \
+            --transfers=16 \
+            --checkers=32 \
+            --buffer-size=128M \
+            --drive-chunk-size=128M \
+            --pcloud-upload-cutoff=256M \
+            --fast-list \
+            --stats=10s \
+            -v
