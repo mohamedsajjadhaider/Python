@@ -1,4 +1,4 @@
-name: Ultra-Fast GDrive to pCloud Transfer
+name: Fast GDrive Shared to pCloud Transfer
 
 on:
   workflow_dispatch:
@@ -28,26 +28,24 @@ jobs:
           token = {"access_token":"7XGK7ZDnONSzyJXpmZ0LGIJkZTmvDOBOpo7f0EsThBa07rhfPpiQX","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-      - name: Transfer Video Editing Bonus Pack to pCloud
+      - name: Transfer Video Editing Bonus Pack
         run: |
           rclone copy "gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3:" "pcloud:Video Editing Bonus Pack" \
-            --pcloud-hostname=https://pcloud.com \
+            --drive-shared-with-me \
             --transfers=16 \
             --checkers=32 \
             --buffer-size=128M \
             --drive-chunk-size=128M \
-            --fast-list \
             --stats=10s \
             -v
 
-      - name: Transfer Graphic Design Bonus Pack to pCloud
+      - name: Transfer Graphic Design Bonus Pack
         run: |
           rclone copy "gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq:" "pcloud:Graphic Design Bonus Pack" \
-            --pcloud-hostname=https://pcloud.com \
+            --drive-shared-with-me \
             --transfers=16 \
             --checkers=32 \
             --buffer-size=128M \
             --drive-chunk-size=128M \
-            --fast-list \
             --stats=10s \
             -v
