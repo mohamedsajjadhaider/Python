@@ -22,9 +22,9 @@ jobs:
           [gdrive]
           type = drive
           scope = drive
-          client_id = https://googleusercontent.com
+          client_id = 317835314704-c0rbggq9hhgdtm80m49pmih4v6b8e1o6.apps.googleusercontent.com
           client_secret = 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
-          token = {"access_token":"ya29.a0AUAcZiZXiGOrkTXRHdnjtpzPmHUKfm8uMIhqftUX8J55A0Uq09pzpI4GfjllKErygYmaFJCtBOXkuKAI78tq8dyfteF2Kmn4uJ3F-AvxDPM3w9uwZiatQXeKFuBb-s5GHSp4x4MMdytpv2PqpKXeTfaiR6TQnUqyzS6Us4Icp4hONIrxJlXNl-bxSmvpm7dEFi4PGwYaCgYKAXsSARYSFQHGX2MiMiaQUUOZmq_ti9VRy2qnWuKA0206","token_type":"Bearer","refresh_token":"1//03nCTjJiddqJtCgYIARAAGAMSSQF-L9Ir_LaJZ3GsQGMp8wIcn0skEUf7o7lgTscP2pvF3rjFCpPOp4TdwP845VKyXM-lCHbq9sd3yPGriHP40c6mwEKdfC53Cqo","expiry":"2026-12-26T22:52:37.2304822+05:00","expires_in":3599}
+          token = {"access_token":"ya29.a0AUAcZiZEvNesYOsobEBVw81Hzmp-yccyGEOwRz4x8bd4-LK4SdA4QqdHf2XBGo68uzT-tzmjXRVVdCvLnpY_pHo4uFpfrAdUCClo0KMckyQWTgfz9ht0RqSigZFhw7HpVPDPTXDQu-DZv9CX1U8HhrycPrrftyR6YYJl-9Rb6a0V-CxHWvGxTh-eDurLLmZZxUC6734aCgYKAWkSARYSFQHGX2Mi09D1w8NWGW7WxDEn1y3ZZw0206","token_type":"Bearer","refresh_token":"1//03j_EH5yxwXiMCgYIARAAGAMSSQF-L9IrBMsTKLvXF9SZAYkjaI0WiWo5kecMjPTbe6kCysYRWzaK_8E-nr4B2hRCUuG66URr8VCeV0yE7BN4YgZfRAucxT_AMU4","expiry":"2026-12-27T01:03:12.8997719+05:00","expires_in":3599}
 
           [pcloud]
           type = pcloud
