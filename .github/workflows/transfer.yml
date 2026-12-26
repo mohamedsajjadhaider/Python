@@ -18,17 +18,17 @@ jobs:
           HOST="api."
           HOST="${HOST}pcloud.com"
           
-          cat << EOF > ~/.config/rclone/rclone.conf
+          cat << 'EOF' > ~/.config/rclone/rclone.conf
           [gdrive]
           type = drive
           scope = drive
           client_id = https://googleusercontent.com
-          client_secret = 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
-          token = {"access_token":"ya29.a0AUAcZia0EmmgxoV4jVfip7XBM2QJrxedto788bSuOjJHlB5MPyf508vJvlFYAafMdSSdBEMzbXfE5butEdAr7LcQz1MJUgyJg8HSqEZFDtC2hHlPjcPEaoyKftZtDcKdZv-1v-P5k7kKTQAss51un6BXvg7edehEnnNYsJoDooKmVCS8SkvSxEWgu7xs5maOCox0Kk8aCgYKATkSARYSFQHGX2MiIxWY5L_IGb77CQ8KkMDC2A0206","token_type":"Bearer","refresh_token":"1//033NQMtseUc97CgYIARAAGAMSSQF-L9Irbt7FWPZ2YVD_P6nLq30SsR-OXsPs62YI4cUlfygdOTPVXH9BTDQyyDIivORqr8fEJI2chfCxZof37vqe6l2i1mdrz0k","expiry":"2026-12-26T16:11:38.8899157+05:00","expires_in":3599}
+          client_secret = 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
+          token = {"access_token":"ya29.a0AUAcZiYWK7HE8CwkPql9ztNdsYUD0Cn6bRfW6xet1m3c20Erq4B4QdUHcxAALuO0u8XNFjBxHaZV3R4gZ8V_xHcmIkLwcT_39tmpc-0y-W9weQpLjjTHDJP1pS9lGI5xA581igW7IHWOXcy6BBxCWQyGC-Vv19mKpbf26G-AFXErn3dh8zj67fe1fGJgS_9RdVkZgZYaCgYKAdMSARYSFQHGX2Mi5qw8J7QCplSpTcg3wk0eHg0206","token_type":"Bearer","refresh_token":"1//03LyLO_Wg4LsxCgYIARAAGAMSSQF-L9IrmxzPeQnWJQ-psnKHKMCPjZ551hqalzD_eG0ENfDtNmZuIgzk3iGxfE0LjIDAkZbgqqPqKhSLP9yZ2IdPl29PBx7tTBI","expiry":"2026-12-26T18:43:42.735232+05:00","expires_in":3599}
 
           [pcloud]
           type = pcloud
-          hostname = ${HOST}
+          hostname = https://pcloud.com
           token = {"access_token":"7XGK7ZDnONSzyJXpmZWAgaJkZV2A8qCPxqjV7Mi9JvelnLjbVRstV","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
