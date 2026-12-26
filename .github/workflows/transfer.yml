@@ -36,6 +36,8 @@ jobs:
             --drive-shared-with-me \
             --exclude "/Video Editing Bonus Pack/**" \
             --exclude "Video Editing Bonus Pack/**" \
+            --exclude "/SLIC Media New Year Special Pack/**" \
+            --exclude "SLIC Media New Year Special Pack/**" \
             --drive-acknowledge-abuse \
             --transfers=16 \
             --checkers=32 \
