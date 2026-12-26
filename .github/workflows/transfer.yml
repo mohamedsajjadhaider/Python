@@ -1,4 +1,4 @@
-name: Fast GDrive Shared to pCloud Transfer
+name: Full GDrive & Shared to pCloud Transfer
 
 on:
   workflow_dispatch:
@@ -20,7 +20,9 @@ jobs:
           [gdrive]
           type = drive
           scope = drive
-          token = {"access_token":"ya29.a0AUAcZiZR3Om5EadaI_X7etZSKsBq5KgAwDLdq0OvyTJ0fD909MJtdSYFv12fdAldz-od5D1-vkw_XD_FcdA-CTMyF0RhCUztxE0Cp_jWdwhRKFILsJ5hVOncdDhHti0dDqktlMx0kTgJ1Ll88DkBpdV3PuGEU49A-7F7OI7AUIc0xtcPvfBpJdPecPC9gk0k2qFG6eUaCgYKASUSARcSFQHGX2MiVNsQdQHVdNgUdwOM_l45Wg0206","token_type":"Bearer","refresh_token":"1//0329KIDblJDl8CgYIARAAGAMSSQF-L9IrYMmZAYLOdCbP8YNw1QZthnhMe2TTl12ej48qYn_qExmIMBdpihBt-G8eGuT2yXFWK38kQmqBJpGCSZO51BRvvShlo4I","expiry":"2026-12-19T14:36:34.0447839+05:00","expires_in":3599}
+          client_id = 317835314704-r76tfrqtt95jth4e6vmgpase820t3bfv.apps.googleusercontent.com
+          client_secret = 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
+          token = {"access_token":"ya29.a0AUAcZia0EmmgxoV4jVfip7XBM2QJrxedto788bSuOjJHlB5MPyf508vJvlFYAafMdSSdBEMzbXfE5butEdAr7LcQz1MJUgyJg8HSqEZFDtC2hHlPjcPEaoyKftZtDcKdZv-1v-P5k7kKTQAss51un6BXvg7edehEnnNYsJoDooKmVCS8SkvSxEWgu7xs5maOCox0Kk8aCgYKATkSARYSFQHGX2MiIxWY5L_IGb77CQ8KkMDC2A0206","token_type":"Bearer","refresh_token":"1//033NQMtseUc97CgYIARAAGAMSSQF-L9Irbt7FWPZ2YVD_P6nLq30SsR-OXsPs62YI4cUlfygdOTPVXH9BTDQyyDIivORqr8fEJI2chfCxZof37vqe6l2i1mdrz0k","expiry":"2026-12-26T16:11:38.8899157+05:00","expires_in":3599}
 
           [pcloud]
           type = pcloud
@@ -28,10 +30,9 @@ jobs:
           token = {"access_token":"7XGK7ZDnONSzyJXpmZ0LGIJkZTmvDOBOpo7f0EsThBa07rhfPpiQX","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-      - name: Transfer Video Editing Bonus Pack
+      - name: 1. Transfer All My Drive Files to pCloud
         run: |
-          rclone copy "gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3:" "pcloud:Video Editing Bonus Pack" \
-            --drive-shared-with-me \
+          rclone copy "gdrive:" "pcloud:GDrive_MyDrive_Backup" \
             --transfers=16 \
             --checkers=32 \
             --buffer-size=128M \
@@ -39,9 +40,9 @@ jobs:
             --stats=10s \
             -v
 
-      - name: Transfer Graphic Design Bonus Pack
+      - name: 2. Transfer All Shared With Me Files to pCloud
         run: |
-          rclone copy "gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq:" "pcloud:Graphic Design Bonus Pack" \
+          rclone copy "gdrive:" "pcloud:GDrive_Shared_Backup" \
             --drive-shared-with-me \
             --transfers=16 \
             --checkers=32 \
