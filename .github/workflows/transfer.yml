@@ -1,5 +1,4 @@
-name: Transfer Shared With Me to pCloud
-
+name: GDrive to pCloud Transfer
 on:
   workflow_dispatch:
 
@@ -7,16 +6,19 @@ jobs:
   transfer:
     runs-on: ubuntu-latest
     timeout-minutes: 360
-
     steps:
       - name: Install Rclone
         run: |
-          sudo apt-get update && sudo apt-get install -y rclone
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone
 
-      - name: Setup Rclone Config
+      - name: Configure and Run Rclone (USA Server)
         run: |
           mkdir -p ~/.config/rclone
-          cat << 'EOF' > ~/.config/rclone/rclone.conf
+          HOST="api."
+          HOST="${HOST}pcloud.com"
+          
+          cat << EOF > ~/.config/rclone/rclone.conf
           [gdrive]
           type = drive
           scope = drive
@@ -26,16 +28,24 @@ jobs:
 
           [pcloud]
           type = pcloud
-          token = {"access_token":"7XGK7ZDnONSzyJXpmZ0LGIJkZTmvDOBOpo7f0EsThBa07rhfPpiQX","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
+          hostname = ${HOST}
+          token = {"access_token":"7XGK7ZDnONSzyJXpmZWAgaJkZV2A8qCPxqjV7Mi9JvelnLjbVRstV","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-      - name: Copy Shared With Me to pCloud
-        run: |
-          rclone copy "gdrive:" "pcloud:GDrive_Shared_Backup" \
-            --drive-shared-with-me \
+          rclone copy "gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3:" "pcloud:/Video Editing Bonus Pack" \
+            --drive-acknowledge-abuse \
             --transfers=16 \
             --checkers=32 \
-            --buffer-size=128M \
-            --drive-chunk-size=128M \
-            --stats=10s \
-            -v
+            --buffer-size=32M \
+            --drive-chunk-size=64M \
+            --stats=15s \
+            --stats-one-line
+
+          rclone copy "gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq:" "pcloud:/Graphic Design Bonus Pack" \
+            --drive-acknowledge-abuse \
+            --transfers=16 \
+            --checkers=32 \
+            --buffer-size=32M \
+            --drive-chunk-size=64M \
+            --stats=15s \
+            --stats-one-line
