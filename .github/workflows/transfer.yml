@@ -20,7 +20,7 @@ jobs:
           [gdrive]
           type = drive
           scope = drive
-          client_id = 317835314704-r76tfrqtt95jth4e6vmgpase820t3bfv.apps.googleusercontent.com
+          client_id = https://googleusercontent.com
           client_secret = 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
           token = {"access_token":"ya29.a0AUAcZia0EmmgxoV4jVfip7XBM2QJrxedto788bSuOjJHlB5MPyf508vJvlFYAafMdSSdBEMzbXfE5butEdAr7LcQz1MJUgyJg8HSqEZFDtC2hHlPjcPEaoyKftZtDcKdZv-1v-P5k7kKTQAss51un6BXvg7edehEnnNYsJoDooKmVCS8SkvSxEWgu7xs5maOCox0Kk8aCgYKATkSARYSFQHGX2MiIxWY5L_IGb77CQ8KkMDC2A0206","token_type":"Bearer","refresh_token":"1//033NQMtseUc97CgYIARAAGAMSSQF-L9Irbt7FWPZ2YVD_P6nLq30SsR-OXsPs62YI4cUlfygdOTPVXH9BTDQyyDIivORqr8fEJI2chfCxZof37vqe6l2i1mdrz0k","expiry":"2026-12-26T16:11:38.8899157+05:00","expires_in":3599}
 
