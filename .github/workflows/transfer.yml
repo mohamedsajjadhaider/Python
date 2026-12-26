@@ -1,4 +1,4 @@
-name: Simple GDrive to pCloud Transfer
+name: Transfer Shared With Me to pCloud
 
 on:
   workflow_dispatch:
@@ -29,10 +29,13 @@ jobs:
           token = {"access_token":"7XGK7ZDnONSzyJXpmZ0LGIJkZTmvDOBOpo7f0EsThBa07rhfPpiQX","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-      - name: Copy My Drive to pCloud
-        run: |
-          rclone copy "gdrive:" "pcloud:GDrive_MyDrive_Backup" --transfers=16 --checkers=32 --stats=10s -v
-
       - name: Copy Shared With Me to pCloud
         run: |
-          rclone copy "gdrive:" "pcloud:GDrive_Shared_Backup" --drive-shared-with-me --transfers=16 --checkers=32 --stats=10s -v
+          rclone copy "gdrive:" "pcloud:GDrive_Shared_Backup" \
+            --drive-shared-with-me \
+            --transfers=16 \
+            --checkers=32 \
+            --buffer-size=128M \
+            --drive-chunk-size=128M \
+            --stats=10s \
+            -v
