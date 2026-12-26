@@ -18,7 +18,7 @@ jobs:
           HOST="api."
           HOST="${HOST}pcloud.com"
           
-          cat << 'EOF' > ~/.config/rclone/rclone.conf
+          cat << EOF > ~/.config/rclone/rclone.conf
           [gdrive]
           type = drive
           scope = drive
@@ -28,11 +28,11 @@ jobs:
 
           [pcloud]
           type = pcloud
-          hostname = https://pcloud.com
+          hostname = ${HOST}
           token = {"access_token":"7XGK7ZDnONSzyJXpmZWAgaJkZV2A8qCPxqjV7Mi9JvelnLjbVRstV","token_type":"bearer","expiry":"0001-01-01T00:00:00Z"}
           EOF
 
-          rclone copy "gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3:" "pcloud:/Video Editing Bonus Pack" \
+          rclone copy gdrive,root_folder_id=1Ppi0Uaht3t3ikQ9sFdwpCwyVOghKY2l3: "pcloud:/Video Editing Bonus Pack" \
             --drive-acknowledge-abuse \
             --transfers=16 \
             --checkers=32 \
@@ -41,7 +41,7 @@ jobs:
             --stats=15s \
             --stats-one-line
 
-          rclone copy "gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq:" "pcloud:/Graphic Design Bonus Pack" \
+          rclone copy gdrive,root_folder_id=1DW66_itA6U1veLH4zhdfuYewyLSP2hwq: "pcloud:/Graphic Design Bonus Pack" \
             --drive-acknowledge-abuse \
             --transfers=16 \
             --checkers=32 \
